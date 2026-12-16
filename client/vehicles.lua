@@ -6,7 +6,7 @@ end
 
 local function OpenTrunk(vehicle)
     local animDict = 'amb@prop_human_bum_bin@idle_b'
-    QBCore.Functions.RequestAnimDict(animDict)
+    Ascend.Functions.RequestAnimDict(animDict)
     TaskPlayAnim(PlayerPedId(), animDict, 'idle_d', 4.0, 4.0, -1, 50, 0, false, false, false)
     if IsBackEngine(GetEntityModel(vehicle)) then
         SetVehicleDoorOpen(vehicle, 4, false, false)
@@ -16,10 +16,10 @@ local function OpenTrunk(vehicle)
 end
 
 function CloseTrunk()
-    local vehicle, distance = QBCore.Functions.GetClosestVehicle()
+    local vehicle, distance = Ascend.Functions.GetClosestVehicle()
     if vehicle == 0 or distance > 5 then return end
     local animDict = 'amb@prop_human_bum_bin@idle_b'
-    QBCore.Functions.RequestAnimDict(animDict)
+    Ascend.Functions.RequestAnimDict(animDict)
     TaskPlayAnim(PlayerPedId(), animDict, 'exit', 4.0, 4.0, -1, 50, 0, false, false, false)
     if IsBackEngine(GetEntityModel(vehicle)) then
         SetVehicleDoorShut(vehicle, 4, false)
@@ -30,7 +30,7 @@ end
 
 -- Callbacks
 
-QBCore.Functions.CreateClientCallback('ascend-inventory:client:vehicleCheck', function(cb)
+Ascend.Functions.CreateClientCallback('ascend-inventory:client:vehicleCheck', function(cb)
     local ped = PlayerPedId()
 
     -- Glovebox
@@ -44,7 +44,7 @@ QBCore.Functions.CreateClientCallback('ascend-inventory:client:vehicleCheck', fu
     end
 
     -- Trunk
-    local vehicle, distance = QBCore.Functions.GetClosestVehicle()
+    local vehicle, distance = Ascend.Functions.GetClosestVehicle()
     if vehicle ~= 0 and distance < 5 then
         local pos = GetEntityCoords(ped)
         local dimensionMin, dimensionMax = GetModelDimensions(GetEntityModel(vehicle))
@@ -58,7 +58,7 @@ QBCore.Functions.CreateClientCallback('ascend-inventory:client:vehicleCheck', fu
                 local inventory = 'trunk-' .. plate
                 cb(inventory, class)
             else
-                QBCore.Functions.Notify(Lang:t('notify.vlocked'), 'error')
+                Ascend.Functions.Notify(Lang:t('notify.vlocked'), 'error')
                 return
             end
         end
