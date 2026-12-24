@@ -6,6 +6,7 @@ description 'Player inventory system providing a variety of features for storing
 version '1.0.0'
 
 shared_scripts {
+    '@ascend-base/bridge/qb/names.lua', -- keep first
     '@ascend-base/shared/locale.lua',
     'locales/en.lua',
     'locales/*.lua',
@@ -36,3 +37,5 @@ files {
 }
 
 dependency 'ascend-weapons'
+
+provide 'qb-inventory'
